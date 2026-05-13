@@ -1,0 +1,46 @@
+# Data and experiment outputs
+data/
+datasets/
+output/
+outputs/
+logs/
+checkpoints/
+ckpts/
+wandb/
+runs/
+tensorboard_3d/
+screenshots/
+
+# Model and render artifacts
+*.pth
+*.pt
+*.ply
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.npz
+*.npy
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.so
+
+# Local tools and editor state
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets and private machine files
+*.pem
+*.key
+*.pub
+id_rsa*
+id_ed25519*
+.env
+.env.*

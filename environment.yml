@@ -1,0 +1,29 @@
+name: lpm
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.7.13
+  - pip=22.3.1
+  - cudatoolkit=11.6.2
+  - numpy=1.21.6
+  - scipy=1.7.3
+  - plyfile=0.8.1
+  - tqdm=4.67.1
+  - natsort=8.4.0
+  - pyyaml=6.0
+  - ninja
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu116
+      - torch==1.12.1+cu116
+      - torchvision==0.13.1+cu116
+      - torchaudio==0.12.1+cu116
+      - kornia==0.6.12
+      - matplotlib==3.5.3
+      - opencv-python==4.13.0.92
+      - Pillow==9.5.0
+      - requests==2.31.0
+      - -e ./LightGlue
+      - -e ./submodules/diff-gaussian-rasterization
+      - -e ./submodules/simple-knn

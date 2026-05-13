@@ -1,0 +1,52 @@
+# Example schedule for the paper-style 22K setting.
+# The current code does not read this YAML automatically; it documents the
+# command-line values used by scripts/train.sh.
+
+dataset:
+  source_path: /path/to/dataset
+  images: images
+  model_path: ./outputs/example
+  eval: true
+
+optimization:
+  iterations: 22000
+  test_iterations: [7000, 22000]
+  save_iterations: [22000]
+  densify_from_iter: 500
+  densify_until_iter: 15000
+  densification_interval: 100
+  reset_from_iter: 500
+  reset_until_iter: 15000
+  reset_interval: 100
+  angle: 45
+
+significance_aware_pruning:
+  enabled: true
+  from_iter: 9000
+  until_iter: 12000
+  interval: 250
+  ema_decay: 0.90
+  candidate_visibility_max: 0.35
+  candidate_opacity_max: 0.055
+  candidate_alpha_max: 0.060
+  low_grad_ratio: 0.25
+  max_prune_per_iter: 0.015
+  weights:
+    visibility: 0.30
+    alpha: 0.35
+    gradient: 0.20
+    near: 0.15
+
+grouped_intervention_training:
+  enabled: true
+  grouping_method: Opacity-weighted
+  regularization_mode: dropout
+  from_iter: 16000
+  late_from_iter: 16000
+  until_iter: 22000
+  interval_main: 500
+  interval_late: 250
+  UTR_main: 0.8
+  UTR_late: 0.7
+  dropout_rate: 0.06
+  dropout_opacity: 0.02
